@@ -90,6 +90,9 @@ nav {
     gap: 8px;
     flex-wrap: wrap;
 }
+.unknown {
+    color: gray;
+}
 @media (max-width: 600px) {
     header {
         flex-direction: column;

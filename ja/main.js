@@ -1,4 +1,13 @@
 console.log("main.js を読み込みました");
+const hobbyWords = ["趣味", "好きなこと"];
+const hometownWords = ["出身", "地元", "どこ"];
+const sportsWords = ["スポーツ", "運動"];
+const busyWords = ["忙しい", "暇", "ひま"];
+const webWords = ["WEB", "Web", "web", "動画", "サイト"];
+
+for (const word of hobbyWords) {
+    console.log(word);
+}
 
 function greet() {
     const nameInput = document.getElementById("guest-name");
@@ -13,20 +22,33 @@ function greet() {
     replyEl.textContent = name + "さん、来てくれてありがとう！";
 }
 
+function hasWord(question, words) {
+    for (const word of words) {
+        if (question.includes(word)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function answer() {
-    const question = document.getElementById("question").value.trim();
-    const answerEl = document.getElementById("answer-reply");
+    const question = document.getElementById("question").value;
+    const replyBox = document.getElementById("answer-reply");
+    replyBox.classList.remove("unknown");
     let message = "";
-    if (question.includes("趣味")) {
-        message = "ゲームと散歩です。";
-    } else if (question.includes("食べ物")) {
-        message = "カレーです。";
-    } else if (question.includes("出身")) {
-        message = "名古屋です。";
-    } else if (question.includes("好き")) {
-        message = "ねこが好きです。";
+    if (hasWord(question, hobbyWords)) {
+        message = "ゲームとスポーツです。";
+    } else if (hasWord(question, hometownWords)) {
+        message = "栃木生まれ愛知育ちです。";
+    } else if (hasWord(question, sportsWords)) {
+        message = "水泳と陸上です。";
+    } else if (hasWord(question, busyWords)) {
+        message = "月水日はひまじゃない！";
+    } else if (hasWord(question, webWords)) {
+        message = "YouTubeです。";
     } else {
         message = "その質問には、まだ答えられません。";
+        replyBox.classList.add("unknown");
     }
-    answerEl.textContent = message;
+    replyBox.textContent = message;
 }
