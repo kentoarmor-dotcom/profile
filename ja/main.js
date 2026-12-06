@@ -32,11 +32,21 @@ function hasWord(question, words) {
     return false;
 }
 
+function addMessage(text, who) {
+    // 吹き出しの部品を作る
+    const bubble = document.createElement("p");
+    // 吹き出しに文字を入れる
+    bubble.textContent = text;
+    // 吹き出し用のclassと誰の投稿かのclassを付ける
+    bubble.className = "bubble " + who;
+    // ログの枠に吹き出しを足す
+    document.getElementById("log").appendChild(bubble);
+}
+
 function answer() {
     const question = document.getElementById("question").value;
-    const replyBox = document.getElementById("answer-reply");
-    replyBox.classList.remove("unknown");
     let message = "";
+    let who = "bot";
     if (hasWord(question, hobbyWords)) {
         message = "ゲームとスポーツです。";
     } else if (hasWord(question, hometownWords)) {
@@ -51,12 +61,8 @@ function answer() {
         message = "カレーです。";
     } else {
         message = "その質問には、まだ答えられません。";
-        replyBox.classList.add("unknown");
+        who = "bot unknown";
     }
-    replyBox.textContent = message;
-
-    const bubble = document.createElement("p");
-    bubble.textContent = `kennnosuke1107：${message}`;
-    bubble.classList.add("bubble");
-    document.getElementById("log").appendChild(bubble);
+    addMessage(question, "user");
+    addMessage(message, who);
 }
