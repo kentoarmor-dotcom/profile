@@ -6,6 +6,18 @@ const busyWords = ["忙しい"];
 const webWords = ["WEB", "Web", "web"];
 const foodWords = ["食べ物"];
 
+const rules = [
+    { words: ["嫌いな食べ物", "苦手な食べ物"], reply: "特に苦手な食べ物はないです。" },
+    { words: hobbyWords, reply: "ゲームとスポーツです。" },
+    { words: foodWords, reply: "カレーです。" },
+    { words: hometownWords, reply: "栃木生まれ愛知育ちです。" },
+    { words: sportsWords, reply: "水泳と陸上です。" },
+    { words: busyWords, reply: "月水日はひまじゃない！" },
+    { words: webWords, reply: "YouTubeです。" },
+    { words: ["誕生日"], reply: "11月7日です。" },
+    { words: ["好き"], reply: "体を大きく動かすものが好きです。" }
+];
+
 for (const word of hobbyWords) {
     console.log(word);
 }
@@ -43,26 +55,33 @@ function addMessage(text, who) {
     document.getElementById("log").appendChild(bubble);
 }
 
+function findReply(question) {
+    for (const rule of rules) {
+        if (hasWord(question, rule.words)) {
+            return rule.reply;
+        }
+    }
+    return "";
+}
+
 function answer() {
     const question = document.getElementById("question").value;
-    let message = "";
-    let who = "bot";
-    if (hasWord(question, hobbyWords)) {
-        message = "ゲームとスポーツです。";
-    } else if (hasWord(question, hometownWords)) {
-        message = "栃木生まれ愛知育ちです。";
-    } else if (hasWord(question, sportsWords)) {
-        message = "水泳と陸上です。";
-    } else if (hasWord(question, busyWords)) {
-        message = "月水日はひまじゃない！";
-    } else if (hasWord(question, webWords)) {
-        message = "YouTubeです。";
-    } else if (hasWord(question, foodWords)) {
-        message = "カレーです。";
-    } else {
-        message = "その質問には、まだ答えられません。";
-        who = "bot unknown";
-    }
     addMessage(question, "user");
-    addMessage(message, who);
+    const message = findReply(question);
+    if (message === "") {
+        addMessage("その質問には、まだ答えられません。", "bot unknown");
+    } else {
+        addMessage(message, "bot");
+    }
 }
+
+// 天気の API の返事から、使う値だけを写した（仮のデータ）
+const weather = {
+    daily: {
+        time: ["2026-12-06", "2026-12-07"],
+        temperature_2m_max: [17.6, 11.2],
+        temperature_2m_min: [9.4, 6.6]
+    }
+};
+console.log(weather.daily.temperature_2m_max[0]);
+console.log(weather.daily.temperature_2m_min[1]);
