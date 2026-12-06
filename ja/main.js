@@ -1,24 +1,12 @@
 console.log("main.js を読み込みました");
-const hobbyWords = ["趣味"];
-const hometownWords = ["出身"];
-const sportsWords = ["スポーツ"];
-const busyWords = ["忙しい"];
-const webWords = ["WEB", "Web", "web"];
-const foodWords = ["食べ物"];
+const favoriteWords = ["趣味", "好きなもの"];
+const sportsWords = ["スポーツ", "運動"];
+const scheduleWords = ["予定", "忙しい"];
+const webWords = ["Web", "web", "サイト"];
+const hometownWords = ["出身", "どこ"];
+const celebrityWords = ["芸能人", "推し"];
 
-const rules = [
-    { words: ["嫌いな食べ物", "苦手な食べ物"], reply: "特に苦手な食べ物はないです。" },
-    { words: hobbyWords, reply: "ゲームとスポーツです。" },
-    { words: foodWords, reply: "カレーです。" },
-    { words: hometownWords, reply: "栃木生まれ愛知育ちです。" },
-    { words: sportsWords, reply: "水泳と陸上です。" },
-    { words: busyWords, reply: "月水日はひまじゃない！" },
-    { words: webWords, reply: "YouTubeです。" },
-    { words: ["誕生日"], reply: "11月7日です。" },
-    { words: ["好き"], reply: "体を大きく動かすものが好きです。" }
-];
-
-for (const word of hobbyWords) {
+for (const word of favoriteWords) {
     console.log(word);
 }
 
@@ -44,44 +32,28 @@ function hasWord(question, words) {
     return false;
 }
 
-function addMessage(text, who) {
-    // 吹き出しの部品を作る
-    const bubble = document.createElement("p");
-    // 吹き出しに文字を入れる
-    bubble.textContent = text;
-    // 吹き出し用のclassと誰の投稿かのclassを付ける
-    bubble.className = "bubble " + who;
-    // ログの枠に吹き出しを足す
-    document.getElementById("log").appendChild(bubble);
-}
-
-function findReply(question) {
-    for (const rule of rules) {
-        if (hasWord(question, rule.words)) {
-            return rule.reply;
-        }
-    }
-    return "";
-}
-
 function answer() {
     const question = document.getElementById("question").value;
-    addMessage(question, "user");
-    const message = findReply(question);
-    if (message === "") {
-        addMessage("その質問には、まだ答えられません。", "bot unknown");
-    } else {
-        addMessage(message, "bot");
-    }
-}
+    const replyBox = document.getElementById("answer-reply");
+    replyBox.classList.remove("unknown");
+    let message = "";
 
-// 天気の API の返事から、使う値だけを写した（仮のデータ）
-const weather = {
-    daily: {
-        time: ["2026-12-06", "2026-12-07"],
-        temperature_2m_max: [17.6, 11.2],
-        temperature_2m_min: [9.4, 6.6]
+    if (hasWord(question, favoriteWords)) {
+        message = "ゲームとスポーツと映画が好きです。";
+    } else if (hasWord(question, sportsWords)) {
+        message = "陸上、水泳、体操が好きです。体を大きく動かすものが好きです。";
+    } else if (hasWord(question, scheduleWords)) {
+        message = "月曜日・水曜日・日曜日はバイトの予定です。";
+    } else if (hasWord(question, webWords)) {
+        message = "YouTubeをよく使います。";
+    } else if (hasWord(question, hometownWords)) {
+        message = "栃木生まれ愛知育ちです。";
+    } else if (hasWord(question, celebrityWords)) {
+        message = "特に決まった好きな芸能人はいません。";
+    } else {
+        message = "その質問には、まだ答えられません。";
+        replyBox.classList.add("unknown");
     }
-};
-console.log(weather.daily.temperature_2m_max[0]);
-console.log(weather.daily.temperature_2m_min[1]);
+
+    replyBox.textContent = message;
+}
