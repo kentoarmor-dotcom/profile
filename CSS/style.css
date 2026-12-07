@@ -114,3 +114,19 @@ nav {
         gap: 8px;
     }
 }
+.card {
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    background-color: #ffffff;
+}
+
+.card h3 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+}
+
+.card p {
+    margin: 0;
+}
