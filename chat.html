@@ -1,82 +1,96 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ゲーム好きチャット</title>
-
-    <!-- CSSファイルの読み込み -->
-    <link rel="stylesheet" href="css/chat.css">
+    <title>プロフィールページのHTML</title>
+    <link rel="stylesheet" href="CSS/style.css">
 </head>
-
 <body>
 
-    <!-- チャット画面全体 -->
-    <div class="chat-container">
+    <header>
+        <h1 class="profile-name">kennnosuke1107の自己紹介</h1>
+        <nav>
+            <a href="#favorite">好きなもの</a>
+            <a href="#sports">好きなスポーツ</a>
+            <a href="#schedule">予定表</a>
+            <a href="#form">感想を送る</a>
+        </nav>
+    </header>
 
-        <!-- ヘッダー -->
-        <header class="chat-header">
-            <h1>ゲーム好きチャット</h1>
-        </header>
+    <main>
+        <p>栃木生まれの愛知育ち1年。スポーツが大好き</p>
+        <img src="img/silhouette_human05_man.png" width="200" alt="プロフィール画像">
 
-        <!-- 会話エリア -->
-        <main class="chat-area">
+        <h2 id="favorite">好きなもの</h2>
+        <div id="recommend"></div>
+        <p>スポーツは体を大きく動かすものが好きです。</p>
+        <a href="https://www.youtube.com/">よく使うWeb</a><br>
 
-            <!-- 相手のメッセージ -->
-            <div class="message-left">
-                <div class="bubble">
-                    こんにちは！好きなゲームは何？
-                </div>
-            </div>
+        <h2 id="sports">好きなスポーツランキング</h2>
+        <ol>
+            <li>陸上</li>
+            <li>水泳</li>
+            <li>体操</li>
+        </ol>
 
-            <!-- 自分のメッセージ -->
-            <div class="message-right">
-                <div class="bubble">
-                    こんにちは！僕はマインクラフトが好きだよ！
-                </div>
-            </div>
+        <h2 id="schedule">予定表</h2>
+        <table>
+            <tr>
+                <th>月曜日</th>
+                <td>バイト</td>
+            </tr>
+            <tr>
+                <th>水曜日</th>
+                <td>バイト</td>
+            </tr>
+            <tr>
+                <th>日曜日</th>
+                <td>バイト</td>
+            </tr>
+        </table>
 
-            <!-- 相手のメッセージ -->
-            <div class="message-left">
-                <div class="bubble">
-                    マインクラフトいいね！どんな遊び方をするの？
-                </div>
-            </div>
+        <h2 id="form">このページの感想を送る</h2>
+        <form method="get">
+            <dl>
+                <dt><label for="visitor-name">お名前</label></dt>
+                <dd><input type="text" id="visitor-name" name="visitor-name"></dd>
+                <dt>いちばんよかったところ</dt>
+                <dd>
+                    <label><input type="radio" name="best" value="photo">写真</label>
+                    <label><input type="radio" name="best" value="list">好きなもの</label>
+                    <label><input type="radio" name="best" value="table">予定の表</label>
+                </dd>
+                <dt><label for="comment">感想</label></dt>
+                <dd><textarea id="comment" name="comment" rows="4"></textarea></dd>
+            </dl>
+            <button type="submit">送信する</button>
+        </form>
 
-            <!-- 自分のメッセージ -->
-            <div class="message-right">
-                <div class="bubble">
-                    サバイバルモードで建築したり、洞窟を探検したりしているよ！
-                </div>
-            </div>
+        <h2 id="ask">あいさつコーナー</h2>
+        <p>名前を入れて、ボタンを押してください。</p>
+        <input type="text" id="guest-name">
+        <button type="button" id="greet-button">あいさつする</button>
+        <p id="reply"></p>
 
-            <!-- 相手のメッセージ -->
-            <div class="message-left">
-                <div class="bubble">
-                    すごいね！大きな建物を作ったことはある？
-                </div>
-            </div>
+        <h2>質問コーナー</h2>
+        <p>質問を入れて、ボタンを押してください。</p>
+        <form id="ask-form">
+            <input type="text" id="question" name="question">
+            <button type="button" id="ask-button">質問する</button>
+        </form>
+        <p id="char-count">0文字</p>
+        <p id="sent-count">送った回数：0回</p>
+        <button id="clear-button">会話を消す</button>
+        <p id="answer-reply"></p>
+        <div id="log"></div>
+    </main>
 
-            <!-- 自分のメッセージ（長い文章） -->
-            <div class="message-right">
-                <div class="bubble">
-                    あるよ！この前は大きなお城を作ったんだ。
-                    材料を集めるのが大変だったけど、
-                    完成したときはとても嬉しかったよ！
-                    今度は街全体を作ってみたいと思っているよ！
-                </div>
-            </div>
+    <footer>
+        <p>&copy; 2026 kennnosuke1107</p>
+    </footer>
 
-        </main>
-
-        <!-- 入力エリア -->
-        <footer class="chat-input">
-            <input type="text" placeholder="メッセージを入力...">
-            <button>送信</button>
-        </footer>
-
-    </div>
+    <script src="ja/main.js"></script>
 
 </body>
 </html>

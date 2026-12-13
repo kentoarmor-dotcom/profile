@@ -1,3 +1,10 @@
+```[cite: 5, 8, 9, 11, 14, 17]
+
+---
+
+### 2. JavaScript（`main.js`）
+
+```javascript
 console.log("main.js を読み込みました");
 const favoriteWords = ["趣味", "好きなもの"];
 const sportsWords = ["スポーツ", "運動"];
@@ -32,6 +39,15 @@ function hasWord(question, words) {
     return false;
 }
 
+function addMessage(text, type) {
+    const bubble = document.createElement("p");
+    bubble.className = "bubble " + type;
+    bubble.textContent = text;
+    document.getElementById("log").appendChild(bubble);
+    const log = document.getElementById("log");
+    log.scrollTop = log.scrollHeight;
+}
+
 function answer() {
     const question = document.getElementById("question").value;
     const replyBox = document.getElementById("answer-reply");
@@ -56,9 +72,12 @@ function answer() {
     }
 
     replyBox.textContent = message;
+    if (question.trim() !== "") {
+        addMessage(question, "user");
+        addMessage(message, "bot");
+    }
 }
 
-// おすすめデータの配列を用意する
 const favorites = [
     { name: "ねこ", comment: "見ているだけで落ち着きます。" },
     { name: "スポーツ", comment: "体を大きく動かすのが好きです。" },
@@ -67,25 +86,47 @@ const favorites = [
 
 console.log(favorites);
 
-// カードを入れる空の箱を取得する
 const recommendBox = document.getElementById("recommend");
 
-// おすすめを1つずつ取り出す
 for (const item of favorites) {
-    // カードの部品を作り、class を付ける
     const card = document.createElement("div");
     card.className = "card";
 
-    // 名前の部品を作り、名前を入れる
     const title = document.createElement("h3");
     title.textContent = item.name;
 
-    // 一言の部品を作り、一言を入れる
     const comment = document.createElement("p");
     comment.textContent = item.comment;
 
-    // 名前と一言をカードに足し、カードを一覧の箱に足す
     card.appendChild(title);
     card.appendChild(comment);
     recommendBox.appendChild(card);
 }
+
+let count = 0;
+
+function showLength() {
+    const question = document.getElementById("question").value;
+    document.getElementById("char-count").textContent = question.length + "文字";
+}
+
+function clearLog() {
+    document.getElementById("log").textContent = "";
+    count = 0;
+    document.getElementById("sent-count").textContent = "送った回数：" + count + "回";
+}
+
+function send(event) {
+    event.preventDefault();
+    answer();
+    document.getElementById("question").value = "";
+    showLength();
+    count = count + 1;
+    document.getElementById("sent-count").textContent = "送った回数：" + count + "回";
+}
+
+document.getElementById("ask-form").addEventListener("submit", send);
+document.getElementById("greet-button").addEventListener("click", greet);
+document.getElementById("question").addEventListener("input", showLength);
+document.getElementById("clear-button").addEventListener("click", clearLog);
+```[cite: 7, 9, 10, 12, 14, 15, 18, 21, 22]
